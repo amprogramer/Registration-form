@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input, select, button {
+      margin-bottom: 15px;
+      padding: 5px;
+    }
+    .gender-icons {
+      display: flex;
+      gap: 40px;
+      margin: 10px 0;
+    }
+    .gender-icons label {
+      cursor: pointer;
+    }
+    .gender-icons input {
+      display: block;
+      margin: auto;
+    }
+    #output {
+      margin-top: 30px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    #output p {
+      font-weight: normal;
+    }
+  </style>
+</head>
+<body>
+  <form id="regForm" method="POST" action="https://httpbin.org/post">
+    <label for="name">Enter Your Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="age">Enter Your Age:</label>
+    <input type="number" id="age" name="age" required min="1">
+
+    <label>Select Your Gender:</label>
+    <div class="gender-icons">
+      <label>
+        <img src="./gender-m.jpg" alt="Male" width="80">
+        <input type="radio" name="gender" value="Male" required>
+      </label>
+      <label>
+        <img src="./gender.jpg" alt="Female" width="80">
+        <input type="radio" name="gender" value="Female">
+      </label>
+    </div>
+
+    <label for="color">Select your favorite color:</label>
+    <select id="color" name="color">
+      <option value="Red">Red</option>
+      <option value="Green" selected>Green</option>
+      <option value="Blue">Blue</option>
+      <option value="Yellow">Yellow</option>
+    </select>
+
+    <br>
+    <button type="submit">Register</button>
+  </form>
+<hr>
+  <div id="output">
+    <h3>Your Data:</h3>
+    <p>Your name is: <span id="outName"></span></p>
+    <p>Your age is: <span id="outAge"></span></p>
+    <p>Your gender is: <span id="outGender"></span></p>
+    <p>Your favorite color is: <span id="outColor"></span></p>
+  </div>
+
+  <script>
+    const form = document.getElementById('regForm');
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const formData = new FormData(form);
+      document.getElementById('outName').textContent = formData.get('name');
+      document.getElementById('outAge').textContent = formData.get('age');
+      document.getElementById('outGender').textContent = formData.get('gender');
+      document.getElementById('outColor').textContent = formData.get('color');
+      fetch(form.action, {
+        method: form.method,
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => console.log(data));
+    });
+  </script>
+
+</body>
+</html>
